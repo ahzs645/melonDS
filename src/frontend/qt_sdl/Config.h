@@ -21,9 +21,15 @@
 
 #include <variant>
 #include <string>
-#include <QString>
 #include <unordered_map>
 #include <tuple>
+
+#if __has_include(<QString>)
+#include <QString>
+#define MELONDS_HAS_QSTRING 1
+#else
+#define MELONDS_HAS_QSTRING 0
+#endif
 
 #include "toml/toml11/types.hpp"
 
@@ -71,6 +77,7 @@ public:
 
     // convenience
 
+#if MELONDS_HAS_QSTRING
     QString GetQString(const int id)
     {
         return QString::fromStdString(GetString(id));
@@ -80,6 +87,7 @@ public:
     {
         return SetString(id, val.toStdString());
     }
+#endif
 
 private:
     toml::value& Data;
@@ -111,6 +119,7 @@ public:
 
     // convenience
 
+#if MELONDS_HAS_QSTRING
     QString GetQString(const std::string& path)
     {
         return QString::fromStdString(GetString(path));
@@ -120,6 +129,7 @@ public:
     {
         return SetString(path, val.toStdString());
     }
+#endif
 
 private:
     toml::value& Data;

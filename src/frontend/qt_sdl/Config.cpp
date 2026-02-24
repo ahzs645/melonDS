@@ -29,9 +29,20 @@
 #include "Platform.h"
 #include "Config.h"
 #include "ScreenLayout.h"
-#include "main.h"
 
 using namespace std::string_literals;
+
+namespace
+{
+constexpr int kRenderer3DSoftware = 0;
+#ifdef OGLRENDERER_ENABLED
+constexpr int kRenderer3DMax = 3;
+#else
+constexpr int kRenderer3DMax = 1;
+#endif
+constexpr int kMicInputTypeMax = 4;
+constexpr int kAspectRatiosNum = 5;
+} // namespace
 
 
 namespace Config
@@ -53,7 +64,7 @@ DefaultList<int> DefaultInts =
     {"Instance*.Window*.Width", 256},
     {"Instance*.Window*.Height", 384},
     {"Screen.VSyncInterval", 1},
-    {"3D.Renderer", renderer3D_Software},
+    {"3D.Renderer", kRenderer3DSoftware},
     {"3D.GL.ScaleFactor", 1},
 #ifdef JIT_ENABLED
     {"JIT.MaxBlockSize", 32},
@@ -77,18 +88,18 @@ DefaultList<int> DefaultInts =
 RangeList IntRanges =
 {
     {"Emu.ConsoleType", {0, 1}},
-    {"3D.Renderer", {0, renderer3D_Max-1}},
+    {"3D.Renderer", {0, kRenderer3DMax - 1}},
     {"Screen.VSyncInterval", {1, 20}},
     {"3D.GL.ScaleFactor", {1, 16}},
     {"Audio.Interpolation", {0, 4}},
     {"Instance*.Audio.Volume", {0, 256}},
-    {"Mic.InputType", {0, micInputType_MAX-1}},
+    {"Mic.InputType", {0, kMicInputTypeMax - 1}},
     {"Instance*.Window*.ScreenRotation", {0, screenRot_MAX-1}},
     {"Instance*.Window*.ScreenGap", {0, 500}},
     {"Instance*.Window*.ScreenLayout", {0, screenLayout_MAX-1}},
     {"Instance*.Window*.ScreenSizing", {0, screenSizing_MAX-1}},
-    {"Instance*.Window*.ScreenAspectTop", {0, AspectRatiosNum-1}},
-    {"Instance*.Window*.ScreenAspectBot", {0, AspectRatiosNum-1}},
+    {"Instance*.Window*.ScreenAspectTop", {0, kAspectRatiosNum - 1}},
+    {"Instance*.Window*.ScreenAspectBot", {0, kAspectRatiosNum - 1}},
     {"MP.AudioMode", {0, 2}},
     {"LAN.HostNumPlayers", {2, 16}},
 };

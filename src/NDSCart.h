@@ -460,7 +460,7 @@ private:
 /// The returned cartridge will contain a copy of this data,
 /// so the caller may deallocate \c romdata after this function returns.
 /// @param romlen The length of the ROM data in bytes.
-/// @param sdcard The arguments to use for initializing the SD card.
+/// @param args Optional cart initialization arguments (including SD card setup).
 /// Ignored if the parsed ROM is not homebrew.
 /// If not given, the cart will not have an SD card.
 /// @returns A \c NDSCart::CartCommon object representing the parsed ROM,

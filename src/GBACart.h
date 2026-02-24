@@ -393,7 +393,7 @@ std::unique_ptr<CartCommon> LoadAddon(int type, void* userdata);
 /// Creates a solar sensor-enabled GBA cart without needing a real Boktai ROM.
 /// This enables the solar sensor to be used in supported games.
 /// Will not contain any SRAM.
-/// @param gamecode
+/// @param gamecode Four-character game code for the Boktai variant to emulate.
 /// @param logo The Nintendo logo data embedded in the headers for GBA ROMs and NDS ROMs.
 /// Required for the cart to be recognized as a valid GBA cart.
 /// Overloads that accept cart objects directly exist as well.
